@@ -1,0 +1,327 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNLAD Tunisie - Projet de Soins Communautaires</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Teal Accent -->
+    <!-- Application Structure Plan: A single-page, vertical scrolling "scrollytelling" application with a sticky navigation bar. The structure is designed to guide the user through a narrative: understanding the problem, seeing the clear objectives, exploring the interactive strategy, and finally reaching the conclusion and call to action. This is more engaging than a linear presentation and allows users to jump to sections of interest. The key interaction is the "4 Pillars" strategy diagram, which encourages exploration. -->
+    <!-- Visualization & Content Choices: 
+        - Context: Goal is to inform. Presented as clear, icon-driven info cards for high readability.
+        - Objectives: Goal is to compare current state vs. target. A Chart.js horizontal bar chart is used to visually represent the ambitious but clear targets (e.g., knowledge from 50% to 90%). Interaction: Tooltips on hover provide precise data.
+        - Strategy: Goal is to organize and allow exploration. An interactive diagram built with HTML/CSS is used. Interaction: Clicking a pillar reveals its detailed plan, preventing information overload.
+        - Conclusion: Goal is to persuade. A clear call-to-action section summarizes the needed support.
+        - Library/Method: Chart.js for data visualization, custom JS for interactivity. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: background-color 0.3s;
+        }
+        .active-nav {
+            font-weight: 700;
+            color: #14B8A6;
+            border-bottom-color: #14B8A6;
+        }
+        .pillar.active {
+            background-color: #14B8A6;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-teal-600 text-white text-center py-20 px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-2">Programme National de Lutte Anti-Diarrhéique</h1>
+        <p class="text-xl md:text-2xl font-light">Une Approche Communautaire pour la Survie de l'Enfant en Tunisie</p>
+         <p class="text-base md:text-lg font-medium italic">Projet réalisé par : JDAY MED AZIZ ET CAIED ESSEBSI NACEUR</p>
+          <p class="text-base md:text-lg font-medium italic">3éme Année Sciences Infirmières </p>
+    </header>
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="sticky-nav bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center space-x-4 md:space-x-8">
+                <a href="#contexte" class="nav-link text-gray-600 hover:text-teal-600 py-4 px-2 border-b-2 border-transparent">Le Contexte</a>
+                <a href="#objectifs" class="nav-link text-gray-600 hover:text-teal-600 py-4 px-2 border-b-2 border-transparent">Nos Objectifs</a>
+                <a href="#strategie" class="nav-link text-gray-600 hover:text-teal-600 py-4 px-2 border-b-2 border-transparent">Notre Stratégie</a>
+                <a href="#conclusion" class="nav-link text-gray-600 hover:text-teal-600 py-4 px-2 border-b-2 border-transparent">Conclusion</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-20">
+
+        <!-- Section 1: Contexte -->
+        <section id="contexte" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4">Le Défi de la Maladie Diarrhéique</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+                Bien que la Tunisie ait fait d'énormes progrès, la diarrhée reste une menace majeure pour la santé des enfants de moins de 5 ans, surtout dans les zones rurales. Notre projet vise à décentraliser l'action du PNLAD en agissant directement au cœur des communautés.
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-teal-500">
+                    <h3 class="font-bold text-xl mb-2">1. Prévention Ciblée</h3>
+                    <p class="text-gray-600">Lutter contre les pratiques d'hygiène inadéquates (WASH) et garantir l'accès à une eau saine au niveau du foyer.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-teal-500">
+                    <h3 class="font-bold text-xl mb-2">2. Prise en Charge Précoce</h3>
+                    <p class="text-gray-600">Éviter les retards dans l'administration des SRO et du Zinc, essentiels pour prévenir la déshydratation mortelle.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-teal-500">
+                    <h3 class="font-bold text-xl mb-2">3. Renforcement des Acteurs</h3>
+                    <p class="text-gray-600">Former et mobiliser un réseau d'Agents de Santé Communautaire (ASC) pour servir de relais de confiance.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-teal-500">
+                    <h3 class="font-bold text-xl mb-2">4. Efficacité des Coûts</h3>
+                    <p class="text-gray-600">Réduire la pression sur les hôpitaux en traitant les cas simples efficacement au niveau communautaire.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Objectifs -->
+        <section id="objectifs" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4">Notre Vision : Des Objectifs Clairs et Mesurables</h2>
+            <div class="text-center bg-teal-50 p-8 rounded-lg mb-12">
+                <p class="text-xl text-gray-700">Notre objectif général sur 24 mois est de :</p>
+                <p class="text-5xl font-extrabold text-teal-600 my-4">Réduire de 25%</p>
+                <p class="text-xl text-gray-700">l'incidence, la durée et la mortalité liées à la diarrhée infantile.</p>
+            </div>
+            
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold text-center mb-6">Les 4 Cibles Spécifiques du Projet</h3>
+                <p class="text-center text-gray-600 mb-8">Nous mesurons notre succès à travers quatre indicateurs clés de performance. Ce graphique montre l'amélioration visée pour chaque indicateur, de la situation actuelle (en gris) à notre cible de projet (en vert).</p>
+                <div class="chart-container">
+                    <canvas id="objectivesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Stratégie -->
+        <section id="strategie" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Notre Stratégie Participative en 4 Piliers</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+                Notre approche repose sur quatre piliers d'action interdépendants, centrés sur la communauté. Cliquez sur chaque pilier pour découvrir les actions concrètes que nous allons mettre en œuvre.
+            </p>
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Pillar Navigation -->
+                <div class="w-full md:w-1/3 flex md:flex-col gap-4">
+                    <button class="pillar text-left p-4 rounded-lg shadow-md border border-gray-200 transition-all duration-300 w-full active" data-pillar="p1">
+                        <span class="font-bold text-lg">1. Formation & Mobilisation</span>
+                        <span class="text-sm block">Acteurs de Proximité</span>
+                    </button>
+                    <button class="pillar text-left p-4 rounded-lg shadow-md border border-gray-200 transition-all duration-300 w-full" data-pillar="p2">
+                        <span class="font-bold text-lg">2. Éducation & Comportement</span>
+                        <span class="text-sm block">Au sein des Foyers</span>
+                    </button>
+                    <button class="pillar text-left p-4 rounded-lg shadow-md border border-gray-200 transition-all duration-300 w-full" data-pillar="p3">
+                        <span class="font-bold text-lg">3. Logistique & Disponibilité</span>
+                        <span class="text-sm block">Intrants (SRO/Zinc)</span>
+                    </button>
+                    <button class="pillar text-left p-4 rounded-lg shadow-md border border-gray-200 transition-all duration-300 w-full" data-pillar="p4">
+                        <span class="font-bold text-lg">4. Suivi & Surveillance</span>
+                        <span class="text-sm block">Amélioration Continue</span>
+                    </button>
+                </div>
+                <!-- Pillar Content -->
+                <div class="w-full md:w-2/3 bg-white p-8 rounded-lg shadow-inner border">
+                    <div id="p1" class="pillar-content">
+                        <h3 class="text-2xl font-bold mb-4">Pilier 1 : Formation et Mobilisation</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Formation des Agents de Santé :</strong> Mise à jour des connaissances des infirmiers des Centres de Santé de Base (CSB) sur les directives de l'OMS et du PNLAD.</li>
+                            <li><strong>Création d'un Réseau de Volontaires :</strong> Identification et formation de "Volontaires Hygiène et Santé" dans chaque quartier pour servir de relais d'information et de distributeurs de première urgence.</li>
+                        </ul>
+                    </div>
+                    <div id="p2" class="pillar-content hidden">
+                        <h3 class="text-2xl font-bold mb-4">Pilier 2 : Éducation et Changement de Comportement</h3>
+                         <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Ateliers Thématiques :</strong> Organisation de séances pour les mères sur l'allaitement, l'hygiène, la préparation des SRO et l'administration du Zinc.</li>
+                            <li><strong>Démonstrations Pratiques :</strong> Utilisation de démonstrations concrètes (ex: lavage des mains) dans les écoles et les centres communautaires pour un apprentissage efficace.</li>
+                        </ul>
+                    </div>
+                    <div id="p3" class="pillar-content hidden">
+                        <h3 class="text-2xl font-bold mb-4">Pilier 3 : Logistique et Disponibilité des Intrants</h3>
+                         <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Kits de Réponse Rapide :</strong> Préparation et distribution de "Kits Diarrhée" (SRO + Zinc + Instructions illustrées) aux ASC et aux CSB.</li>
+                            <li><strong>Micro-Planification :</strong> Mise en place de points de distribution facilement accessibles (écoles, maisons de jeunes) pour garantir la disponibilité permanente des intrants.</li>
+                        </ul>
+                    </div>
+                     <div id="p4" class="pillar-content hidden">
+                        <h3 class="text-2xl font-bold mb-4">Pilier 4 : Suivi, Évaluation et Surveillance</h3>
+                         <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Collecte de Données Simplifiée :</strong> Suivi hebdomadaire par les ASC du nombre de cas, de l'utilisation des SRO/Zinc et des références vers les CSB.</li>
+                            <li><strong>Réunions d'Analyse Trimestrielles :</strong> Analyse des données avec les acteurs locaux pour identifier les défis et ajuster la stratégie en temps réel, assurant une amélioration continue.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+  
+        <!-- Section 4: Conclusion -->
+        <section id="conclusion" class="scroll-mt-20 text-center">
+            <h2 class="text-3xl font-bold mb-4">Vers la Pérennité et l'Impact</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+                L'approche communautaire est la clé pour garantir la survie et la bonne santé des enfants en Tunisie. La réussite de ce projet repose sur l'intégration durable des ASC dans le système de santé et un engagement continu pour l'approvisionnement en intrants.
+            </p>
+            <div class="bg-teal-600 text-white p-8 rounded-lg shadow-xl max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4">Appel à l'Action</h3>
+                <p class="mb-6">Nous demandons votre soutien pour financer les kits SRO/Zinc et la formation de notre premier groupe de Volontaires Communautaires. Ensemble, nous pouvons sauver des vies.</p>
+                <button class="bg-white text-teal-700 font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition-colors">Soutenir le Projet</button>
+            </div>
+        </section>
+          <!-- Section 4: Références -->
+        <section id="references" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4">Références et Fondements Scientifiques</h2>
+            <p class="text-center text-lg text-gray-600 max-w-4xl mx-auto mb-8">
+                Ce projet est élaboré en cohérence avec les directives nationales et internationales en matière de santé publique infantile, garantissant des interventions fondées sur des preuves.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-teal-500">
+                    <h3 class="font-bold text-xl mb-2 text-teal-700">1. Cadre National Tunisien</h3>
+                    <p class="text-gray-600">Le plan d'action et les protocoles de traitement sont alignés sur les directives officielles du <strong>Programme National de Lutte Anti-Diarrhéique (PNLAD)</strong>, sous l'égide du Ministère de la Santé de la République Tunisienne, assurant une intégration optimale au système de santé existant.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-teal-500">
+                    <h3 class="font-bold text-xl mb-2 text-teal-700">2. Directives Internationales</h3>
+                    <p class="text-gray-600">Les protocoles de traitement recommandés (SRO à osmolarité réduite et supplémentation en Zinc) et les interventions de prévention (WASH - Eau, Assainissement et Hygiène) sont strictement basés sur les recommandations conjointes de l'<strong>Organisation Mondiale de la Santé (OMS)</strong> et de l'<strong>UNICEF</strong>, reconnues mondialement pour réduire la mortalité infantile.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-6 mt-20">
+        <p>&copy; 2025 Projet de Soins Communautaires PNLAD Tunisie. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chart.js implementation for objectives
+            const ctx = document.getElementById('objectivesChart').getContext('2d');
+            const objectivesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Connaissances', 'Pratiques', 'Couverture Allaitement', 'Surveillance'],
+                    datasets: [{
+                        label: 'Situation Actuelle (%)',
+                        data: [50, 20, 40, 30], 
+                        backgroundColor: 'rgba(156, 163, 175, 0.5)',
+                        borderColor: 'rgba(156, 163, 175, 1)',
+                        borderWidth: 1
+                    },{
+                        label: 'Cible du Projet (%)',
+                        data: [90, 80, 60, 95],
+                        backgroundColor: 'rgba(20, 184, 166, 0.6)',
+                        borderColor: 'rgba(20, 184, 166, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                             ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Strategy Pillars Interaction
+            const pillars = document.querySelectorAll('.pillar');
+            const pillarContents = document.querySelectorAll('.pillar-content');
+
+            pillars.forEach(pillar => {
+                pillar.addEventListener('click', () => {
+                    const targetPillar = pillar.getAttribute('data-pillar');
+
+                    pillars.forEach(p => p.classList.remove('active'));
+                    pillar.classList.add('active');
+
+                    pillarContents.forEach(content => {
+                        if (content.id === targetPillar) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Sticky Nav Active State
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            const options = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.6
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active-nav');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active-nav');
+                            }
+                        });
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
